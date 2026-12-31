@@ -9,6 +9,7 @@ class EventModel {
   final String? endDate;
   final String? endTime;
   final String? location;
+  final String? version;
   final int bookingsCount;
   final int totalSeats;
   final int confirmedBookings;
@@ -24,6 +25,7 @@ class EventModel {
     this.endDate,
     this.endTime,
     this.location,
+    this.version,
     this.bookingsCount = 0,
     this.totalSeats = 0,
     this.confirmedBookings = 0,
@@ -32,15 +34,26 @@ class EventModel {
   });
 
   factory EventModel.fromJson(Map<String, dynamic> json) {
+    final startAt = json['starts_at'] ?? json['start_at'];
+    final endAt = json['ends_at'] ?? json['end_at'];
     return EventModel(
-      id: int.tryParse(json['id']?.toString() ?? '') ?? 0,
-      title: json['title'] ?? '',
-      description: json['description'],
-      startDate: json['start_date'],
-      startTime: json['start_time'],
-      endDate: json['end_date'],
-      endTime: json['end_time'],
-      location: json['location'],
+      id: int.tryParse((json['id'] ?? json['meeting_id'])?.toString() ?? '') ?? 0,
+      title: (json['title'] ?? json['name'] ?? '').toString(),
+      description: (json['description'] ?? json['summary'])?.toString(),
+      startDate: (json['start_date'] ?? startAt)?.toString(),
+      startTime: (json['start_time'] ??
+              (startAt is String && startAt.contains('T')
+                  ? startAt.split('T').last
+                  : null))
+          ?.toString(),
+      endDate: (json['end_date'] ?? endAt)?.toString(),
+      endTime: (json['end_time'] ??
+              (endAt is String && endAt.contains('T')
+                  ? endAt.split('T').last
+                  : null))
+          ?.toString(),
+      location: (json['location'] ?? json['venue'] ?? json['place'])?.toString(),
+      version: (json['meeting_version'] ?? json['version'])?.toString(),
       bookingsCount: int.tryParse(json['bookings_count']?.toString() ?? '') ?? 0,
       totalSeats: int.tryParse(json['total_seats']?.toString() ?? '') ?? 0,
       confirmedBookings: int.tryParse(json['confirmed_bookings']?.toString() ?? '') ?? 0,

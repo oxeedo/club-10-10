@@ -5,8 +5,7 @@ import 'package:intl/intl.dart';
 import '../../providers/event_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../models/event_model.dart';
-import 'event_detail_screen.dart';
-import 'ticket_scanner_screen.dart';
+import 'meeting_details_screen.dart';
 
 class EventListScreen extends StatefulWidget {
   const EventListScreen({super.key});
@@ -33,24 +32,12 @@ class _EventListScreenState extends State<EventListScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).cardColor,
         elevation: 0,
-        title: Text('My Events', style: TextStyle(color: AppTheme.getTextColor(context), fontWeight: FontWeight.bold)),
+        title: Text('My meetings', style: TextStyle(color: AppTheme.getTextColor(context), fontWeight: FontWeight.bold)),
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios_new, color: AppTheme.getTextColor(context), size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        actions: [
-          IconButton(
-            icon: HugeIcon(icon: HugeIcons.strokeRoundedQrCode01, color: AppTheme.getTextColor(context), size: 24),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const TicketScannerScreen()),
-              );
-            },
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
       body: provider.isLoading && provider.events.isEmpty
           ? const Center(child: CircularProgressIndicator())
@@ -230,7 +217,7 @@ class _EventListScreenState extends State<EventListScreen> {
                     const HugeIcon(icon: HugeIcons.strokeRoundedUserGroup, color: AppTheme.primary, size: 16),
                     const SizedBox(width: 6),
                     Text(
-                      '${event.bookingsCount} Bookings',
+                      event.description ?? 'Open assigned meeting details',
                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.primary),
                     ),
                   ],
@@ -239,7 +226,9 @@ class _EventListScreenState extends State<EventListScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => EventDetailScreen(eventId: event.id)),
+                      MaterialPageRoute(
+                        builder: (context) => MeetingDetailsScreen(meeting: event),
+                      ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
@@ -249,7 +238,7 @@ class _EventListScreenState extends State<EventListScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
-                  child: const Text('View Details', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                  child: const Text('View meeting', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                 ),
               ],
             ),

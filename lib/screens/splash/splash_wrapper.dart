@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../auth/auth_screen.dart';
+import '../auth/field_access_setup_screen.dart';
 import '../main_navigation_screen.dart';
 import 'splash_screen.dart';
 import 'pending_approval_screen.dart';
@@ -47,6 +48,9 @@ class _SplashWrapperState extends State<SplashWrapper> {
     if (authProvider.isAuthenticated) {
       if (authProvider.user?.isApproved == false) {
         return const PendingApprovalScreen();
+      }
+      if (authProvider.showFieldAccessSetup) {
+        return const FieldAccessSetupScreen();
       }
       return const MainNavigationScreen();
     }

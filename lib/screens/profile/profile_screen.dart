@@ -93,7 +93,7 @@ class ProfileScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
-                            'Instructor',
+                            'Member',
                             style: TextStyle(
                               color: AppTheme.getPrimaryColor(context),
                               fontSize: 12,

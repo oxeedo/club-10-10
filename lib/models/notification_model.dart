@@ -20,24 +20,28 @@ class NotificationModel {
   });
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) {
-    final Map<String, dynamic> dataMap = json['data'] as Map<String, dynamic>? ?? {};
-    
-    // Extract title from data map
-    final String title = dataMap['title'] as String? ?? 
-                         dataMap['subject'] as String? ?? 
-                         'Notification';
-                         
-    // Extract message/body from data map
-    final String message = dataMap['message'] as String? ??
-                           dataMap['body'] as String? ??
-                           dataMap['description'] as String? ??
-                           '';
+    final rawData = json['data'];
+    final dataMap = rawData is Map<String, dynamic>
+        ? rawData
+        : <String, dynamic>{};
+    final title =
+        json['title']?.toString() ??
+        dataMap['title']?.toString() ??
+        dataMap['subject']?.toString() ??
+        'Notification';
+    final message =
+        json['body']?.toString() ??
+        json['message']?.toString() ??
+        dataMap['message']?.toString() ??
+        dataMap['body']?.toString() ??
+        dataMap['description']?.toString() ??
+        '';
 
     return NotificationModel(
       id: json['id']?.toString() ?? '',
-      type: (json['type']?.toString() ?? '').split('\\').last,
-      readAt: json['read_at']?.toString(),
-      createdAt: json['created_at']?.toString() ?? '',
+      type: (json['type']?.toString() ?? 'message').split('\\').last,
+      readAt: (json['read_at'] ?? json['readAt'])?.toString(),
+      createdAt: (json['created_at'] ?? json['createdAt'])?.toString() ?? '',
       title: title,
       message: message,
       data: dataMap,
@@ -50,6 +54,8 @@ class NotificationModel {
       'type': type,
       'read_at': readAt,
       'created_at': createdAt,
+      'title': title,
+      'message': message,
       'data': data,
     };
   }

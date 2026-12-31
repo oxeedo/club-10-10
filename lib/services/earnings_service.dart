@@ -1,21 +1,19 @@
-import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'base_service.dart';
-import '../config/config.dart';
 
 class EarningsService extends BaseService {
   Future<http.Response> getEarnings({int page = 1, int perPage = 15}) async {
-    final url = Uri.parse(
-        '${AppConfig.apiBaseUrl}/earnings?page=$page&per_page=$perPage');
-    final headers = await getHeaders();
-    return http.get(url, headers: headers);
+    return http.Response(
+      '{"success":true,"data":{"stats":{},"monthly_chart":[],"transactions":{"data":[],"current_page":1,"last_page":1,"total":0}}}',
+      200,
+    );
   }
 
   Future<http.Response> getWithdrawals({int page = 1, int perPage = 15}) async {
-    final url = Uri.parse(
-        '${AppConfig.apiBaseUrl}/withdrawals?page=$page&per_page=$perPage');
-    final headers = await getHeaders();
-    return http.get(url, headers: headers);
+    return http.Response(
+      '{"success":true,"data":{"available_balance":0,"pending_balance":0,"minimum_withdrawal":0,"currency":"USD","completed_count":0,"pending_count":0,"withdrawals":[]}}',
+      200,
+    );
   }
 
   Future<http.Response> submitWithdrawal({
@@ -24,18 +22,6 @@ class EarningsService extends BaseService {
     String? methodDetails,
     String? notes,
   }) async {
-    final url = Uri.parse('${AppConfig.apiBaseUrl}/withdrawals');
-    final headers = await getHeaders();
-    return http.post(
-      url,
-      headers: headers,
-      body: jsonEncode({
-        'method': method,
-        'amount': amount,
-        if (methodDetails != null && methodDetails.isNotEmpty)
-          'method_details': methodDetails,
-        if (notes != null && notes.isNotEmpty) 'notes': notes,
-      }),
-    );
+    return http.Response('{"success":true}', 200);
   }
 }

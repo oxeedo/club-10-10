@@ -2,26 +2,26 @@ import 'package:flutter/material.dart';
 
 class AppTheme {
   // Light Theme Colors
-  static const Color primary = Color(0xFF004F44);
-  static const Color splashBackground = Color(0xFFE7F1F6);
+  static const Color primary = Colors.black;
+  static const Color splashBackground = Color(0xFFFFF4E6);
   static const Color mint100 = Color.fromARGB(255, 250, 254, 254);
   static const Color mint200 = Color.fromARGB(255, 246, 248, 248);
-  static const Color mint300 = Color(0xFFB3DBD2);
-  static const Color mint400 = Color(0xFF99CFC3);
-  static const Color softOrange800 = Color.fromARGB(255, 241, 155, 80);
-  static const Color softOrange900 = Color.fromARGB(255, 241, 155, 80);
+  static const Color mint300 = Color(0xFFF0C989);
+  static const Color mint400 = Color(0xFFFFA729);
+  static const Color softOrange800 = Color(0xFFFFA729);
+  static const Color softOrange900 = Color(0xFFE58D1F);
   static const Color softBlue800 = Color.fromARGB(255, 76, 135, 238);
   static const Color softBlue900 = Color.fromARGB(255, 102, 153, 255);
   static const Color softGray150 = Color.fromARGB(255, 251, 252, 252);
 
   // Dark Theme Colors
-  static const Color primaryDark = Color(0xFF1A3A36);
-  static const Color backgroundDark = Color(0xFF0E1616);
-  static const Color surfaceDark = Color(0xFF16201F);
-  static const Color mint100Dark = Color(0xFF14423C);
-  static const Color mint200Dark = Color(0xFF1E5A52);
-  static const Color mint300Dark = Color(0xFF267064);
-  static const Color mint400Dark = Color(0xFF2E8777);
+  static const Color primaryDark = Colors.black;
+  static const Color backgroundDark = Colors.black;
+  static const Color surfaceDark = Color(0xFF1F1F1F);
+  static const Color mint100Dark = Color(0xFF1F1F1F);
+  static const Color mint200Dark = Color(0xFF2A2A2A);
+  static const Color mint300Dark = Color(0xFF353535);
+  static const Color mint400Dark = Colors.black;
 
   static const TextTheme textTheme = TextTheme(
     displaySmall: TextStyle(
@@ -44,7 +44,7 @@ class AppTheme {
   static final ColorScheme colorScheme = ColorScheme.fromSeed(
     seedColor: primary,
     primary: primary,
-    secondary: primary,
+    secondary: mint400,
     onPrimary: Colors.white,
     onSecondary: Colors.white,
     brightness: Brightness.light,
@@ -53,7 +53,7 @@ class AppTheme {
   static final ColorScheme darkColorScheme = ColorScheme.fromSeed(
     seedColor: primaryDark,
     primary: primaryDark,
-    secondary: primaryDark,
+    secondary: mint400,
     onPrimary: Colors.white,
     onSecondary: Colors.white,
     brightness: Brightness.dark,

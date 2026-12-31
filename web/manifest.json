@@ -1,11 +1,11 @@
 {
-    "name": "Edmys",
-    "short_name": "Edmys",
+    "name": "Club 10:10",
+    "short_name": "Club 10:10",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFF4E6",
+    "theme_color": "#004F44",
+    "description": "Club 10:10 field submission app.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

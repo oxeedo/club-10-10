@@ -18,8 +18,6 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
 
   final Map<String, bool> _settings = {
     'email_notifications': true,
-    'course_updates': true,
-    'review_notifications': true,
     'marketing_emails': false,
   };
 
@@ -117,18 +115,6 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                     subtitle: 'Master switch for all email alerts',
                     value: _settings['email_notifications']!,
                     onChanged: (val) => setState(() => _settings['email_notifications'] = val),
-                  ),
-                  _buildToggleItem(
-                    title: 'Course Updates',
-                    subtitle: 'Alerts about course content changes',
-                    value: _settings['course_updates']!,
-                    onChanged: (val) => setState(() => _settings['course_updates'] = val),
-                  ),
-                  _buildToggleItem(
-                    title: 'Review Notifications',
-                    subtitle: 'Alerts when students review your courses',
-                    value: _settings['review_notifications']!,
-                    onChanged: (val) => setState(() => _settings['review_notifications'] = val),
                   ),
                   _buildToggleItem(
                     title: 'Marketing Emails',

@@ -56,10 +56,10 @@ class _EarningsScreenState extends State<EarningsScreen> {
             ),
             icon: const HugeIcon(
               icon: HugeIcons.strokeRoundedMoneyBag01,
-              color: Color(0xFF0D7377),
+              color: Color(0xFF000000),
               size: 18,
             ),
-            label: const Text('Payouts', style: TextStyle(color: Color(0xFF0D7377), fontWeight: FontWeight.w600)),
+            label: const Text('Payouts', style: TextStyle(color: Color(0xFF000000), fontWeight: FontWeight.w600)),
           ),
           const SizedBox(width: 4),
         ],
@@ -119,14 +119,14 @@ class _EarningsScreenState extends State<EarningsScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF0D7377), Color(0xFF14A085)],
+          colors: [Color(0xFF000000), Color(0xFF353535)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0D7377).withValues(alpha: 0.3),
+            color: const Color(0xFF000000).withValues(alpha: 0.3),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -172,12 +172,12 @@ class _EarningsScreenState extends State<EarningsScreen> {
                   : null,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
-                foregroundColor: const Color(0xFF0D7377),
+                foregroundColor: const Color(0xFF000000),
                 disabledBackgroundColor: Colors.white38,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
-              icon: const HugeIcon(icon: HugeIcons.strokeRoundedMoneyBag01, color: Color(0xFF0D7377), size: 18),
+              icon: const HugeIcon(icon: HugeIcons.strokeRoundedMoneyBag01, color: Color(0xFF000000), size: 18),
               label: Text(
                 canWithdraw ? 'Request Payout' : 'Min: ${settings.formatPrice(minW)}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
@@ -286,7 +286,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: isLast
-                                  ? [const Color(0xFF0D7377), const Color(0xFF14A085)]
+                                  ? [const Color(0xFF000000), const Color(0xFF353535)]
                                   : [Colors.blue.shade200, Colors.blue.shade300],
                               begin: Alignment.bottomCenter,
                               end: Alignment.topCenter,
@@ -349,13 +349,13 @@ class _EarningsScreenState extends State<EarningsScreen> {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: isSale
-                  ? Colors.green.withValues(alpha: 0.1)
+                  ? Colors.black.withValues(alpha: 0.1)
                   : Colors.red.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: HugeIcon(
               icon: isSale ? HugeIcons.strokeRoundedCoins01 : HugeIcons.strokeRoundedArrowUpRight01,
-              color: isSale ? Colors.green : Colors.red,
+              color: isSale ? Colors.black : Colors.red,
               size: 18,
             ),
           ),
@@ -389,7 +389,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14,
-              color: isSale ? Colors.green : Colors.red,
+              color: isSale ? Colors.black : Colors.red,
             ),
           ),
         ],
@@ -401,7 +401,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
     Color color;
     switch (status) {
       case 'completed':
-        color = Colors.green;
+        color = Colors.black;
         break;
       case 'pending':
         color = Colors.orange;

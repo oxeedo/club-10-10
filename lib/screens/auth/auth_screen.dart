@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:toastification/toastification.dart';
+import '../onboarding/access_help_screen.dart';
 import '../../providers/auth_provider.dart';
-import 'register_screen.dart';
-import 'forgot_password_screen.dart';
-import '../../theme/app_theme.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -14,237 +11,310 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _loginController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _obscurePassword = true;
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _loginController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _handleLogin() async {
-    if (_formKey.currentState!.validate()) {
-      final authProvider = Provider.of<AuthProvider>(context, listen: false);
-
-      final result = await authProvider.login(
-        _emailController.text.trim(),
-        _passwordController.text,
-      );
-
-      if (!mounted) return;
-
-      if (result['success']) {
-        if (result['otp_required'] == true) {
-          // Navigate to OTP screen
-          // Navigator.push(context, MaterialPageRoute(builder: (_) => OtpVerificationScreen(email: _emailController.text)));
-        } else {
-          toastification.show(
-            context: context,
-            type: ToastificationType.success,
-            title: const Text('Success'),
-            description: const Text('Login successful'),
-            autoCloseDuration: const Duration(seconds: 3),
-          );
-          // SplashWrapper will automatically handle navigation due to authProvider state change
-        }
-      } else {
-        toastification.show(
-          context: context,
-          type: ToastificationType.error,
-          title: const Text('Error'),
-          description: Text(result['message'] ?? 'Login failed'),
-          autoCloseDuration: const Duration(seconds: 4),
-        );
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isLoading = context.watch<AuthProvider>().isLoading;
+    const textColor = Color(0xFF3B211E);
+    const wine = Color(0xFF8F292C);
+    const border = Color(0xFFE7CDB8);
+    const muted = Color(0xFF76594D);
 
     return Scaffold(
-      backgroundColor: AppTheme.getBackgroundColor(context),
+      backgroundColor: const Color(0xFFFFF8EE),
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Logo & Header
-                Image.asset('assets/img/logo-icon.png', height: 48),
-                const SizedBox(height: 12),
-                Text(
-                  'INSTRUCTOR PORTAL',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: theme.primaryColor,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 2.0,
-                  ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 18),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight > 52
+                      ? constraints.maxHeight - 52
+                      : 0,
                 ),
-                const SizedBox(height: 48),
-
-                // Login Card
-                Container(
-                  padding: const EdgeInsets.all(24.0),
-                  decoration: BoxDecoration(
-                    color: AppTheme.getCardColor(context),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppTheme.getTextColor(context).withValues(alpha: 0.1)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 20,
-                        offset: const Offset(0, 4),
+                child: IntrinsicHeight(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Text(
+                        'GOEP',
+                        style: TextStyle(
+                          color: textColor,
+                          fontSize: 10,
+                          height: 1,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.3,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Sign in',
+                        style: TextStyle(
+                          color: textColor,
+                          fontSize: 31,
+                          height: 1,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -0.8,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Use your GOEP work account.',
+                        style: TextStyle(
+                          color: Color(0xFF76594D),
+                          fontSize: 12,
+                          height: 1.2,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Container(
+                        height: 74,
+                        padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF4E4D3),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(
+                          children: [
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'GOEP FIELD OPERATIONS',
+                                    style: TextStyle(
+                                      color: textColor,
+                                      fontSize: 11,
+                                      height: 1,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                  SizedBox(height: 5),
+                                  Text(
+                                    'Your assignments and field\nsubmissions in one place.',
+                                    style: TextStyle(
+                                      color: muted,
+                                      fontSize: 10,
+                                      height: 1.15,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              width: 56,
+                              height: 56,
+                              padding: const EdgeInsets.all(2),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFFF8EE),
+                                shape: BoxShape.circle,
+                              ),
+                              child: ClipOval(
+                                child: Image.asset(
+                                  'assets/img/logo-icon.png',
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 13),
+                      const Text(
+                        'Work email *',
+                        style: TextStyle(
+                          color: textColor,
+                          fontSize: 11,
+                          height: 1,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      _buildField(
+                        controller: _loginController,
+                        hintText: 'name@example.invalid',
+                        keyboardType: TextInputType.emailAddress,
+                      ),
+                      const SizedBox(height: 9),
+                      const Text(
+                        'Password *',
+                        style: TextStyle(
+                          color: textColor,
+                          fontSize: 11,
+                          height: 1,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      _buildField(
+                        controller: _passwordController,
+                        hintText: '********',
+                        obscureText: true,
+                      ),
+                      const SizedBox(height: 11),
+                      const Text(
+                        'Need help?',
+                        style: TextStyle(
+                          color: textColor,
+                          fontSize: 11,
+                          height: 1,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Contact your GOEP administrator',
+                        style: TextStyle(color: muted, fontSize: 10, height: 1),
+                      ),
+                      const Spacer(),
+                      Consumer<AuthProvider>(
+                        builder: (context, authProvider, _) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (authProvider.authError != null) ...[
+                              Text(
+                                authProvider.authError!,
+                                style: const TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 11,
+                                ),
+                              ),
+                              const SizedBox(height: 7),
+                            ],
+                            SizedBox(
+                              height: 48,
+                              child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: wine,
+                                  foregroundColor: Colors.white,
+                                  alignment: Alignment.centerLeft,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                  ),
+                                  elevation: 0,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(9),
+                                  ),
+                                  textStyle: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                onPressed: authProvider.isLoading
+                                    ? null
+                                    : () => context.read<AuthProvider>().login(
+                                        _loginController.text,
+                                        _passwordController.text,
+                                      ),
+                                child: authProvider.isLoading
+                                    ? const SizedBox(
+                                        width: 18,
+                                        height: 18,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.white,
+                                        ),
+                                      )
+                                    : const Text('Sign in'),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        height: 48,
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: wine,
+                            side: const BorderSide(color: border, width: 1),
+                            alignment: Alignment.centerLeft,
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(9),
+                            ),
+                            textStyle: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          onPressed: _openAccessHelp,
+                          child: const Text('Get sign-in help'),
+                        ),
                       ),
                     ],
                   ),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          'Welcome Back',
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black87,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Sign in to manage your courses and students.',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: AppTheme.getTextColor(context).withValues(alpha: 0.5),
-                          ),
-                        ),
-                        const SizedBox(height: 32),
-
-                        // Email Field
-                        TextFormField(
-                          controller: _emailController,
-                          keyboardType: TextInputType.emailAddress,
-                          decoration: InputDecoration(
-                            labelText: 'Email Address',
-                            prefixIcon: const Icon(Icons.email_outlined),
-                          ),
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter your email';
-                            }
-                            if (!value.contains('@')) {
-                              return 'Please enter a valid email';
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 20),
-
-                        // Password Field
-                        TextFormField(
-                          controller: _passwordController,
-                          obscureText: _obscurePassword,
-                          decoration: InputDecoration(
-                            labelText: 'Password',
-                            prefixIcon: const Icon(Icons.lock_outline),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscurePassword
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                            ),
-                          ),
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter your password';
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 12),
-
-                        // Forgot Password
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const ForgotPasswordScreen(),
-                                ),
-                              );
-                            },
-                            child: const Text('Forgot Password?'),
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-
-                        // Login Button
-                        ElevatedButton(
-                          onPressed: isLoading ? null : _handleLogin,
-
-                          child: isLoading
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.white,
-                                    ),
-                                  ),
-                                )
-                              : const Text('Sign In'),
-                        ),
-                      ],
-                    ),
-                  ),
                 ),
-                const SizedBox(height: 32),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
 
-                // Register Link
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    const Text(
-                      "Don't have an account?",
-                      style: TextStyle(color: Colors.black54),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const RegisterScreen(),
-                          ),
-                        );
-                      },
-                      child: const Text(
-                        'Become an Instructor',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+  void _openAccessHelp() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AccessHelpScreen()),
+    );
+  }
+
+  Widget _buildField({
+    required TextEditingController controller,
+    required String hintText,
+    bool obscureText = false,
+    TextInputType? keyboardType,
+  }) {
+    const textColor = Color(0xFF3B211E);
+    const muted = Color(0xFF76594D);
+    const border = Color(0xFFE7CDB8);
+    const wine = Color(0xFF8F292C);
+
+    return SizedBox(
+      height: 44,
+      child: TextField(
+        controller: controller,
+        obscureText: obscureText,
+        keyboardType: keyboardType,
+        textInputAction: obscureText
+            ? TextInputAction.done
+            : TextInputAction.next,
+        autocorrect: false,
+        enableSuggestions: !obscureText,
+        style: TextStyle(
+          color: textColor,
+          fontSize: 12,
+          letterSpacing: obscureText ? 2 : 0,
+        ),
+        decoration: InputDecoration(
+          hintText: hintText,
+          hintStyle: TextStyle(
+            color: muted,
+            fontSize: obscureText ? 10 : 11,
+            letterSpacing: obscureText ? 2 : 0,
+          ),
+          filled: true,
+          fillColor: Colors.white,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(9),
+            borderSide: const BorderSide(color: border),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(9),
+            borderSide: const BorderSide(color: wine, width: 1.2),
           ),
         ),
       ),

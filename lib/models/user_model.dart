@@ -35,13 +35,22 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
+    final approvalStatus =
+        (json['approval_status'] ?? json['state'] ?? '').toString().toLowerCase();
+    final approvalValue = json['is_approved'] ?? json['approved'];
     return User(
       id: int.tryParse(json['id']?.toString() ?? '') ?? 0,
-      name: json['name']?.toString() ?? '',
-      email: json['email']?.toString() ?? '',
-      role: json['role']?.toString() ?? '',
+      name: (json['name'] ?? json['display_name'] ?? '').toString(),
+      email: (json['email'] ?? json['login'] ?? '').toString(),
+      role: (json['role'] ?? json['role_name'] ?? '').toString(),
       profilePhoto: json['profile_photo']?.toString(),
-      isApproved: json['is_approved'] == 1 || json['is_approved'] == true || json['is_approved']?.toString() == 'true',
+      isApproved:
+          approvalValue == 1 ||
+          approvalValue == true ||
+          approvalValue?.toString() == 'true' ||
+          (approvalValue == null &&
+              approvalStatus != 'pending' &&
+              approvalStatus != 'rejected'),
       rejectionReason: json['rejection_reason'],
       phone: json['phone'],
       bio: json['bio'],

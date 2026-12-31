@@ -3,12 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:hugeicons/hugeicons.dart';
 import '../theme/app_theme.dart';
 import '../providers/auth_provider.dart';
-import '../screens/assignments/assignment_list_screen.dart';
-import '../screens/quizzes/quiz_list_screen.dart';
 import '../screens/events/event_list_screen.dart';
-import '../screens/students/student_list_screen.dart';
-import '../screens/analytics/analytics_screen.dart';
-import '../screens/reviews/review_list_screen.dart';
 import '../screens/profile/profile_screen.dart';
 import '../screens/notifications/notifications_screen.dart';
 import '../providers/settings_provider.dart';
@@ -60,7 +55,7 @@ class AppDrawer extends StatelessWidget {
                 ),
                 const SizedBox(height: 15),
                 Text(
-                  user?.name ?? 'Instructor',
+                  user?.name ?? 'User',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -93,8 +88,8 @@ class AppDrawer extends StatelessWidget {
                 ),
                 _buildDrawerItem(
                   context,
-                  icon: HugeIcons.strokeRoundedBookOpen01,
-                  title: 'My Courses',
+                  icon: HugeIcons.strokeRoundedDashboardSquare01,
+                  title: 'Work',
                   onTap: () {
                     context.read<NavigationProvider>().setSelectedIndex(1);
                     Navigator.pop(context);
@@ -102,94 +97,14 @@ class AppDrawer extends StatelessWidget {
                 ),
                 _buildDrawerItem(
                   context,
-                  icon: HugeIcons.strokeRoundedChat01,
-                  title: 'Messages',
+                  icon: HugeIcons.strokeRoundedUser,
+                  title: 'Profile',
                   onTap: () {
                     context.read<NavigationProvider>().setSelectedIndex(2);
                     Navigator.pop(context);
                   },
                 ),
-                _buildDrawerItem(
-                  context,
-                  icon: HugeIcons.strokeRoundedCoins01,
-                  title: 'Earnings',
-                  onTap: () {
-                    context.read<NavigationProvider>().setSelectedIndex(3);
-                    Navigator.pop(context);
-                  },
-                ),
-                const Divider(height: 32),
-                _buildSectionHeader('ACADEMIC'),
-                _buildDrawerItem(
-                  context,
-                  icon: HugeIcons.strokeRoundedUserGroup,
-                  title: 'My Students',
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const StudentListScreen(),
-                      ),
-                    );
-                  },
-                ),
-                _buildDrawerItem(
-                  context,
-                  icon: HugeIcons.strokeRoundedTask01,
-                  title: 'Assignments',
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const AssignmentListScreen(),
-                      ),
-                    );
-                  },
-                ),
-                _buildDrawerItem(
-                  context,
-                  icon: HugeIcons.strokeRoundedQuiz02,
-                  title: 'Quiz Attempts',
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const QuizListScreen()),
-                    );
-                  },
-                ),
-                const Divider(height: 32),
                 _buildSectionHeader('INSIGHTS'),
-                _buildDrawerItem(
-                  context,
-                  icon: HugeIcons.strokeRoundedAnalyticsUp,
-                  title: 'Analytics',
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const AnalyticsScreen(),
-                      ),
-                    );
-                  },
-                ),
-                _buildDrawerItem(
-                  context,
-                  icon: HugeIcons.strokeRoundedStar,
-                  title: 'Reviews',
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const ReviewListScreen(),
-                      ),
-                    );
-                  },
-                ),
                 _buildDrawerItem(
                   context,
                   icon: HugeIcons.strokeRoundedCalendar01,
@@ -261,9 +176,10 @@ class AppDrawer extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: ElevatedButton.icon(
-                    onPressed: () {
-                      authProvider.logout();
-                      Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
+                    onPressed: () async {
+                      await authProvider.logout();
+                      if (!context.mounted) return;
+                      Navigator.of(context).popUntil((route) => route.isFirst);
                     },
                     icon: const HugeIcon(
                       icon: HugeIcons.strokeRoundedLogout01,

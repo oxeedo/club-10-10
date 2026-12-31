@@ -49,7 +49,7 @@ class PendingApprovalScreen extends StatelessWidget {
               Text(
                 isRejected
                     ? 'Reason: ${user?.rejectionReason}\n\nPlease contact support for more information.'
-                    : 'Thank you for registering as an instructor. Your application is currently pending review by our administration team. We will notify you via email once it is approved.',
+                    : 'Thank you for submitting your application. It is currently pending review by our administration team. We will notify you via email once it is approved.',
                 style: const TextStyle(
                   fontSize: 16,
                   color: Colors.black54,

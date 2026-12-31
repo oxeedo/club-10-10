@@ -1,5 +1,5 @@
-name: edmys
-description: A premium instructor management application for the Edmys platform.
+name: club_10_10
+description: Club 10:10 field submission app.
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -17,8 +17,11 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   shared_preferences: ^2.2.2
+  connectivity_plus: ^6.1.4
   webview_flutter: ^4.4.2
   http: ^1.2.0
+  app_links: ^6.4.0
+  crypto: ^3.0.6
   provider: ^6.1.1
   intl: ^0.20.2
   toastification: ^3.0.3
@@ -56,21 +59,8 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/img/onboarding/
-    - assets/img/courses/
-    - assets/img/profile/
-    - assets/img/icons/
-    - assets/img/banner.png
-    - assets/img/banner2.png
-    - assets/img/default-profile.png
-    - assets/img/icon.png
-    - assets/img/splash.png
-    - assets/img/loader.gif
     - assets/img/logo-icon.png
     - assets/img/logo.svg
-    - assets/img/logo_white.svg
-    - assets/img/qr-code.jpg
-    - assets/video/
 
   fonts:
     - family: Montserrat
@@ -129,5 +119,5 @@ flutter_launcher_icons:
     generate: true
   image_path: "assets/img/logo-icon.png"
   min_sdk_android: 21
-  adaptive_icon_background: "#000000"
+  adaptive_icon_background: "#004F44"
   adaptive_icon_foreground: "assets/img/logo-icon.png"

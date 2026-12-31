@@ -10,11 +10,11 @@ import 'screens/splash/splash_wrapper.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const EduExApp());
+  runApp(const GoepApp());
 }
 
-class EduExApp extends StatelessWidget {
-  const EduExApp({super.key});
+class GoepApp extends StatelessWidget {
+  const GoepApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +28,15 @@ class EduExApp extends StatelessWidget {
               theme: AppTheme.theme,
               darkTheme: AppTheme.darkTheme,
               themeMode: settings.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+              builder: (context, child) {
+                final mediaQuery = MediaQuery.of(context);
+                return MediaQuery(
+                  data: mediaQuery.copyWith(
+                    textScaler: const TextScaler.linear(1.15),
+                  ),
+                  child: child ?? const SizedBox.shrink(),
+                );
+              },
               debugShowCheckedModeBanner: false,
               home: const SplashWrapper(),
             ),

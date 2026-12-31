@@ -25,16 +25,6 @@ class SplashScreen extends StatelessWidget {
               'assets/img/logo-icon.png',
               height: 60,
             ),
-            const SizedBox(height: 20),
-            const Text(
-              'INSTRUCTOR',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 8.0,
-              ),
-            ),
             const SizedBox(height: 40),
             const CircularProgressIndicator(
               valueColor: AlwaysStoppedAnimation<Color>(Colors.white),

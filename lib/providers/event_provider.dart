@@ -1,164 +1,94 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
-import '../services/event_service.dart';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/event_model.dart';
+import '../services/event_service.dart';
+import '../services/goep_api_service.dart';
 
 class EventProvider with ChangeNotifier {
+  static const _cacheKey = 'cached_meetings';
   final EventService _eventService = EventService();
 
   List<EventModel> _events = [];
-  bool _isLoading = false;
   EventModel? _currentEvent;
+  bool _isLoading = false;
   bool _isLoadingDetail = false;
+  bool _isFromCache = false;
   String? _error;
 
   List<EventModel> get events => _events;
-  bool get isLoading => _isLoading;
   EventModel? get currentEvent => _currentEvent;
+  bool get isLoading => _isLoading;
   bool get isLoadingDetail => _isLoadingDetail;
+  bool get isFromCache => _isFromCache;
   String? get error => _error;
 
   Future<void> fetchEvents({bool refresh = false}) async {
-    if (refresh) {
-      _events = [];
-    }
+    if (_isLoading) return;
     _isLoading = true;
+    _error = null;
     notifyListeners();
 
     try {
       final response = await _eventService.getEvents();
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data['success'] == true) {
-          final List list = data['data']['data'] ?? [];
-          _events = list.map((e) => EventModel.fromJson(e)).toList();
-        }
+      if (response.statusCode != 200) {
+        throw StateError(apiErrorMessage(response));
       }
-    } catch (e) {
-      debugPrint('Error fetching events: $e');
+      final items = apiItems(decodeApiObject(response));
+      _events = items.map(EventModel.fromJson).toList();
+      _isFromCache = false;
+      await _saveCache(items);
+    } on Object catch (error, stackTrace) {
+      _error = error.toString().replaceFirst('Bad state: ', '');
+      debugPrint('Could not load meetings: $error\n$stackTrace');
+      await _loadCache();
     } finally {
       _isLoading = false;
       notifyListeners();
     }
   }
 
-  Future<void> fetchEventDetails(int id, {String? status, String? search}) async {
+  Future<void> _saveCache(List<Map<String, dynamic>> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_cacheKey, jsonEncode(items));
+  }
+
+  Future<void> _loadCache() async {
+    final prefs = await SharedPreferences.getInstance();
+    final cached = prefs.getString(_cacheKey);
+    if (cached == null || cached.isEmpty) return;
+    final decoded = jsonDecode(cached);
+    if (decoded is! List) return;
+    _events = decoded
+        .whereType<Map<String, dynamic>>()
+        .map(EventModel.fromJson)
+        .toList();
+    _isFromCache = true;
+  }
+
+  Future<void> fetchEventDetails(int id) async {
     _isLoadingDetail = true;
     _error = null;
     notifyListeners();
-
     try {
-      final response = await _eventService.getEventDetails(id, status: status, search: search);
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data['success'] == true) {
-          _currentEvent = EventModel.fromJson(data['data']);
-        }
-      } else {
-        _error = 'Failed to load details';
+      final response = await _eventService.getEventDetails(id.toString());
+      if (response.statusCode != 200) {
+        throw StateError(apiErrorMessage(response));
       }
-    } catch (e) {
-      _error = e.toString();
-      debugPrint('Error fetching event details: $e');
+      final payload = apiPayload(decodeApiObject(response));
+      final meeting = payload['meeting'] ?? payload;
+      if (meeting is! Map<String, dynamic>) {
+        throw const FormatException('Meeting response was invalid.');
+      }
+      _currentEvent = EventModel.fromJson(meeting);
+    } on Object catch (error, stackTrace) {
+      _error = error.toString().replaceFirst('Bad state: ', '');
+      debugPrint('Could not load meeting details: $error\n$stackTrace');
     } finally {
       _isLoadingDetail = false;
       notifyListeners();
-    }
-  }
-
-  Future<bool> updateBookingStatus(int bookingId, String status) async {
-    try {
-      final response = await _eventService.updateBookingStatus(bookingId, status);
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data['success'] == true) {
-          if (_currentEvent != null && _currentEvent!.bookings.isNotEmpty) {
-            final index = _currentEvent!.bookings.indexWhere((b) => b.id == bookingId);
-            if (index != -1) {
-              final updatedBookings = List<EventBookingModel>.from(_currentEvent!.bookings);
-              final b = updatedBookings[index];
-              updatedBookings[index] = EventBookingModel(
-                id: b.id,
-                reference: b.reference,
-                attendee: b.attendee,
-                attendeeEmail: b.attendeeEmail,
-                seats: b.seats,
-                status: status,
-                createdAt: b.createdAt,
-                event: b.event,
-              );
-              
-              _currentEvent = EventModel(
-                id: _currentEvent!.id,
-                title: _currentEvent!.title,
-                description: _currentEvent!.description,
-                startDate: _currentEvent!.startDate,
-                startTime: _currentEvent!.startTime,
-                endDate: _currentEvent!.endDate,
-                endTime: _currentEvent!.endTime,
-                location: _currentEvent!.location,
-                bookingsCount: _currentEvent!.bookingsCount,
-                bookings: updatedBookings,
-              );
-              notifyListeners();
-            }
-          }
-          return true;
-        }
-      }
-    } catch (e) {
-      debugPrint('Error updating booking status: $e');
-    }
-    return false;
-  }
-
-  Future<bool> sendEmail({
-    required int eventId,
-    required String subject,
-    required String message,
-    String? status,
-  }) async {
-    try {
-      final response = await _eventService.sendEmail(
-        eventId: eventId,
-        subject: subject,
-        message: message,
-        status: status,
-      );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        return data['success'] == true;
-      }
-    } catch (e) {
-      debugPrint('Error sending email: $e');
-    }
-    return false;
-  }
-
-  Future<String?> exportBookings(int eventId) async {
-    try {
-      final response = await _eventService.exportBookings(eventId);
-      if (response.statusCode == 200) {
-        return response.body; // Return CSV content
-      }
-    } catch (e) {
-      debugPrint('Error exporting bookings: $e');
-    }
-    return null;
-  }
-
-  Future<EventBookingModel?> verifyTicket(String reference) async {
-    try {
-      final response = await _eventService.verifyTicket(reference);
-      final data = jsonDecode(response.body);
-      if (response.statusCode == 200 && data['success'] == true) {
-        return EventBookingModel.fromJson(data['data']);
-      } else {
-        throw data['message'] ?? 'Verification failed';
-      }
-    } catch (e) {
-      debugPrint('Error verifying ticket: $e');
-      rethrow;
     }
   }
 }

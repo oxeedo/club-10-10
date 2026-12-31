@@ -192,13 +192,13 @@ class _WithdrawalsScreenState extends State<WithdrawalsScreen> {
                                     SnackBar(
                                       content: Text(result['message']),
                                       backgroundColor:
-                                          result['success'] == true ? Colors.green : Colors.red,
+                                          result['success'] == true ? Colors.black : Colors.red,
                                     ),
                                   );
                                 }
                               },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF0D7377),
+                          backgroundColor: const Color(0xFF000000),
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14)),
@@ -244,7 +244,7 @@ class _WithdrawalsScreenState extends State<WithdrawalsScreen> {
           children: [
             HugeIcon(
               icon: icon,
-              color: isSelected ? const Color(0xFF0D7377) : AppTheme.getTextColor(context).withValues(alpha: 0.3),
+              color: isSelected ? const Color(0xFF000000) : AppTheme.getTextColor(context).withValues(alpha: 0.3),
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -293,7 +293,7 @@ class _WithdrawalsScreenState extends State<WithdrawalsScreen> {
           if (available < min) return const SizedBox.shrink();
           return FloatingActionButton.extended(
             onPressed: _showRequestPayoutSheet,
-            backgroundColor: const Color(0xFF0D7377),
+            backgroundColor: const Color(0xFF000000),
             icon: const HugeIcon(
                 icon: HugeIcons.strokeRoundedMoneyBag01,
                 color: Colors.white,
@@ -344,7 +344,7 @@ class _WithdrawalsScreenState extends State<WithdrawalsScreen> {
                       child: _summaryCard(
                         'Available',
                         settings.formatPrice(summary?.availableBalance ?? 0.0),
-                        Colors.green,
+                        Colors.black,
                         HugeIcons.strokeRoundedWallet01,
                       ),
                     ),
@@ -463,7 +463,7 @@ class _WithdrawalsScreenState extends State<WithdrawalsScreen> {
     List<List<dynamic>> statusIcon;
     switch (status) {
       case 'completed':
-        statusColor = Colors.green;
+        statusColor = Colors.black;
         statusIcon = HugeIcons.strokeRoundedCheckmarkCircle01;
         break;
       case 'processing':
